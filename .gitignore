@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 构建产物、依赖与离线安装包（体积大，可由构建脚本重新生成 / 下载）
+dist/
+vendor/
+vendor_win/
+bin/
+.build-cache/
+.archive/
+*.zip
+
+# 运行期与测试产物
+*.log
+tmp/
+crash.log
+
+# WorkBuddy 本地数据
+.workbuddy/
