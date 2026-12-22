@@ -729,3 +729,14 @@ YTDL_NO_PREWARM=1 python3 tools/liquid_glass_test.py --all
 - 改版存档点：`.archive/v1.2.0-2026-12-21/`（v1.3 Qt 重写之前，Tkinter 最终版）、`.archive/v1.1.0-2026-12-21/`（v1.2 之前）、`.archive/v1.0.0-2026-12-20/`（玻璃 UI 之前）；各含 `RESTORE.md` 回退命令
 - v1.3 新增核心文件：`app/qt_canvas.py`（Qt 图元引擎）、`app/glass_ui.py`（透明叠加层+控件）、`app/main.py`（Qt 入口）、`app/platform_utils.py` 的 `apply_window_backdrop/move_window`；v1.2 历史实现在存档与 §4.7/§4.8
 - 图标生成：`tools/make_icon.py`（macOS）、`tools/make_ico.py`（Windows）
+
+---
+
+## 11. GitHub 与 git 版本管理（2026-12-22 新增）
+
+- 工作区自 2026-12-22 起为 git 仓库：分支 `main`，远端 `origin` = https://github.com/Nattreidadottir/YouTube-DL （公开仓库）。
+- 首个提交 `68760d2`（即标签 `v1.3.0`）纳入 29 个文件：`app/` 源码与图标、`tools/`、`packaging/`、`build_app.sh`、`build_windows.sh`、`HANDOFF.md`、`README.md`、`.gitignore`、`.gitattributes`。`dist/`、`vendor/`、`vendor_win/`、`bin/`、`.archive/`、`*.zip`、`.workbuddy/` 属于构建产物/离线依赖/本地数据，由 `.gitignore` 排除；需要时用 `build_app.sh`、`build_windows.sh` 重新生成，或按 §5 重新下载 vendor。
+- 凭据：GitHub CLI `~/.local/bin/gh`（v2.108.0）已登录账号 `Nattreidadottir`，并已执行 `gh auth setup-git`（全局 git credential helper = `gh auth git-credential`，令牌保存在 keyring）。之后在本目录直接 `git push`、`git pull`、`gh pr create` 等无需再输入令牌。
+- 发版流程：改 `app/main.py` 的 `APP_VERSION`、`packaging/Info.plist`、README/HANDOFF 中的版本号 → 测试（§6）→ `git add -A && git commit -m "vX.Y.Z: ..."` → `git tag -a vX.Y.Z -m "..."` → `git push && git push --tags`。
+- 仓库级提交身份为 `nattreidadottir <nattreidadottir@users.noreply.github.com>`（未改全局配置），需要时用 `git config user.name` / `git config user.email` 修改。
+- `.archive/` 的旧版本快照不在仓库里（体积大）；版本历史以 git 标签 + `.archive/` 双轨保留。
