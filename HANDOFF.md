@@ -1,5 +1,7 @@
 # 视频下载器 v1.3.0（PySide6 + 原生透明 Liquid Glass）· 接手与移植说明（HANDOFF）
 
+> **v1.3.1（2026-12-22）修复补丁**：macOS 原生窗口阴影会给透明玻璃窗口的边缘（尤其圆角）合上一圈 1px 近黑描边。`app/platform_utils.py` 的 `_mac_attach_glass` 已改为 `nswin.setHasShadow_(False)`（边缘改由 `NSGlassEffectView` 自带高光棱线界定）。除此之外 v1.3.1 与 v1.3.0 代码相同；下文正文中出现的 “v1.3.0” 均指这一版本系列。
+
 > **读者**：拿到本压缩包、在另一台电脑上接手本项目的 AI Agent（以及操作它的用户）。
 > **原工作区**：`/Users/nattreidadottir/Documents/Agent通用工作区/YouTube-DL`（macOS 27.3 / Apple Silicon）
 > **功能冻结时间**：2026-12-21；**打包时间**：2026-12-21

@@ -60,7 +60,7 @@ from PySide6.QtWidgets import (  # noqa: E402
     QVBoxLayout,
 )
 
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.3.1"
 APP_ID = "com.local.ytdl.h265"
 SUPPORT = plat.support_dir()
 SETTINGS = SUPPORT / "settings.json"

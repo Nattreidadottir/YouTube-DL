@@ -52,11 +52,24 @@ def build_app():
     app = M.App(win)
     win.show()
     QApplication.processEvents()
+    kind = "none"
     try:
         kind = app.attach_native_backdrop()
         print(f"  window: PySide6 Qt, backdrop={kind}, size={win.width()}x{win.height()}")
     except Exception as e:  # pragma: no cover
         print("  backdrop attach failed:", e)
+    if kind == "nsglass":
+        # 回归防线：原生窗口阴影会在透明玻璃窗口边缘/圆角合成 1px 黑描边（v1.3.0 瑕疵），必须关闭
+        try:
+            import objc
+
+            nswin = objc.objc_object(c_void_p=int(win.winId())).window()
+            assert not nswin.hasShadow(), "nsglass window must disable native NSWindow shadow (edge outline bug)"
+            print("  window shadow: off (no edge outline)")
+        except AssertionError:
+            raise
+        except Exception as e:  # pragma: no cover
+            print("  shadow check skipped:", e)
     QApplication.processEvents()
     return qapp, win, app, M, gui
 

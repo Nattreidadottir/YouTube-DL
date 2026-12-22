@@ -748,8 +748,11 @@ def _mac_attach_glass(window, radius: float = 32.0):
             container.setFrame_(nswin.contentView().bounds())
         except Exception:
             pass
+        # 必须关闭原生窗口阴影：macOS 会给无边框透明窗口的阴影沿内容轮廓（含 32pt 圆角）
+        # 合成一条 1px 的近黑描边，在浅色背景/圆角处非常明显（v1.3.0 已知瑕疵）。
+        # 关闭后边缘改由 NSGlassEffectView 自带的高光棱线界定，画面干净；屏幕截图已对照验证。
         try:
-            nswin.setHasShadow_(True)
+            nswin.setHasShadow_(False)
         except Exception:
             pass
         nswin.orderFrontRegardless()

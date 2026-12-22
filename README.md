@@ -2,7 +2,7 @@
 
 一个纯图形界面的单文件视频下载器：粘贴 YouTube / 哔哩哔哩链接 → 解析标题与全部清晰度/帧率组合 → 选择后下载，最终输出**单一、完整、可播放的本地文件**（不分段、不音画分离）。
 
-当前版本 **v1.3.0**（PySide6 + macOS 原生 Liquid Glass 背景）。
+当前版本 **v1.3.1**（PySide6 + macOS 原生 Liquid Glass 背景）。
 
 ## 功能
 
@@ -66,6 +66,7 @@ PYTHONPATH=vendor python3 tools/gui_flow_test.py --skip-youtube  # 联网，只�
 
 ## 版本
 
-- 当前：`v1.3.0`（对应 git 标签 `v1.3.0`）
+- 当前：`v1.3.1`（对应 git 标签 `v1.3.1`）
+- `v1.3.1`：修复 macOS 原生窗口阴影在玻璃窗口边缘/圆角留下的 1px 黑色描边（禁用原生窗口阴影）
 - 更早版本的完整源码快照保留在本地 `.archive/`（未纳入版本库），每份含 `RESTORE.md` 回退命令
 - 详细技术交接、注意事项与待办见 [HANDOFF.md](HANDOFF.md)
